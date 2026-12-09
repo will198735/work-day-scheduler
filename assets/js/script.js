@@ -1,17 +1,110 @@
 // Wrap all code that interacts with the DOM in a call to jQuery to ensure that
 // the code isn't run until the browser has finished rendering all the elements
 // in the html.
-var allTextareaEl = $('textarea');
-var allButtonEl = $('button');
-var container = $('.container-fluid')
-var timeBlock = $('.time-block')
+const timeDisplayEl = $('#time-display');
+const schedulerEl = $('#scheduler');
+  
+const today = dayjs();
+const currentHour = dayjs().hour();
+// console.log(currentHour);
+timeDisplayEl.text(today);
+
+let tasks = {};
+
+Object.entries(tasks).forEach(function(item) {
+    console.log(item);
+});
 
 
 
 
+const optiosn = { hour: 'numeric', minute: 'numeric', hour12: true };
+
+timeDisplayEl.text(today.toLocaleString('en-US', optiosn));
 
 
 
+function displayHours() {
+  for (let i = 9; i <= 17; i++) {
+    const hours = i
+
+    const displayHours = hours > 12 ? hours - 12 : hours;
+    const amPm = hours >= 12 ? 'PM' : 'AM';
+    
+    const block = $('<div>');
+    block.attr('id', `hour-${hours}`);
+    block.attr('class', 'row time-block');
+    
+    
+    const label = $('<label>');
+    label.text(`${displayHours}:00 ${amPm}`);
+    label.attr('class', 'col-2 col-md-1 hour text-center py-3');
+    // console.log(label);
+  block.append(label);
+
+
+  const textarea = $('<textarea>');
+  textarea.attr('class', 'col-8 col-md-10 description rows-3');
+  textarea.attr('id', `description-${hours}`);
+  block.append(textarea);
+
+  const button = $('<button>');
+  button.attr('class', 'btn saveBtn col-2 col-md-1');
+  button.text('save 💾');
+  button.attr('id', `save-${hours}`);
+  button.on('click', saveTask);
+  block.append(button);
+
+  schedulerEl.append(block);
+}
+loadTasks();
+updateTimeBlocks();
+}
+
+displayHours();
+
+
+function updateTimeBlocks() {
+
+  const timeBlocks = $('.time-block');
+  timeBlocks.each(function () {
+    const blockHour = parseInt($(this).attr('id').split('-')[1]); 
+    
+  if (currentHour === blockHour) {
+    $(this).addClass('present');
+  } else if (currentHour > blockHour) {
+    $(this).addClass('past');
+  } else {
+    $(this).addClass('future');
+  } 
+
+})
+}
+function saveTask() {
+  const button = $(this);
+  const block = button.closest('.time-block');
+  const hour = block.attr('id').split('-')[1];
+  const description = block.find('textarea').val();
+  tasks[hour] = description;
+  localStorage.setItem('tasks', JSON.stringify(tasks));
+  block.find('textarea').val(description);
+  // console.log(block);
+  // loadTasks();
+
+}
+
+
+function loadTasks() {
+
+  tasks = JSON.parse(localStorage.getItem('tasks')) || {};
+  Object.entries(tasks).forEach(function([hour, description]) {
+    console.log(hour, description);
+    const block = $(`#hour-${hour}`);
+    block.find('textarea').val(description);
+});
+
+ 
+}
 
 
 
@@ -25,13 +118,7 @@ var timeBlock = $('.time-block')
   // time-block containing the button that was clicked? How might the id be
   // useful when saving the description in local storage?
 
- allButtonEl.on( 'click', function () {
-var textContent = $(this).siblings('description').val();
-var key = $(this).parent().attr('id');
 
-localStorage.setItem(key, textContent);
-
- } ) 
 
  
 
@@ -44,21 +131,7 @@ localStorage.setItem(key, textContent);
   // past, present, and future classes? How can Day.js be used to get the
   // current hour in 24-hour time?
 
-function currenTime() {
-  for (i = 0; i < timeBlockHour.length; i++) {
-    var currentHour = dayjs().hour();
 
-  var currentHourBlock = [];
-  var hourBlock = JSON.parse(timeBlockHour.attr( 'id'));
-  // console.log(typeof hourBlock);
-
-
-  if (hourBlock < currentHour) {
-    $(currentHourBlock).addClass("past")
-  };
-  
-}
-};
 
 // var isPresente = true;
 
@@ -82,19 +155,9 @@ function currenTime() {
   // attribute of each time-block be used to do this?
   //
 
-  function displyUser() {
-    for (i = 0; i < localStorage.length; i++) {
-    var key = localStorage.key;
-    var savedEvent = JSON.parse(localStorage.getItem(key.val));
-    }
-
-  }
   // TODO: Add code to display the current date in the header of the page.
 
-  var currentDayEl = dayjs();
-$('#currentDay').text(currentDayEl.format('MMM DD, YYYY'));
-
-
+ 
 
 
 
