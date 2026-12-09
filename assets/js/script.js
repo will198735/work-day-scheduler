@@ -4,23 +4,33 @@
 const timeDisplayEl = $('#time-display');
 const schedulerEl = $('#scheduler');
   
-const today = dayjs();
+const today = dayjs().format("MMMM D, YYYY");
+console.log(today);
 const currentHour = dayjs().hour();
-// console.log(currentHour);
 timeDisplayEl.text(today);
 
 let tasks = {};
 
-Object.entries(tasks).forEach(function(item) {
-    console.log(item);
-});
+let notificationTimer;
+function showNotification(message){
+  const notificationEl = $('#notification');
+  notificationEl.text(message);
+  notificationEl.addClass('show');
+  clearTimeout(notificationTimer);
+  notificationTimer = setTimeout(function() {
+    notificationEl.removeClass('show');
+  }, 3000);
 
+}
 
+showNotification( "Task saved successfully");
 
 
 const optiosn = { hour: 'numeric', minute: 'numeric', hour12: true };
 
 timeDisplayEl.text(today.toLocaleString('en-US', optiosn));
+
+let notificationEl = $('#notification');
 
 
 
@@ -87,9 +97,8 @@ function saveTask() {
   const description = block.find('textarea').val();
   tasks[hour] = description;
   localStorage.setItem('tasks', JSON.stringify(tasks));
+  showNotification( "Task saved successfully");
   block.find('textarea').val(description);
-  // console.log(block);
-  // loadTasks();
 
 }
 
