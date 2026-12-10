@@ -35,7 +35,7 @@ let notificationEl = $('#notification');
 
 
 function displayHours() {
-  for (let i = 9; i <= 17; i++) {
+  for (let i = 9; i <= 20; i++) {
     const hours = i
 
     const displayHours = hours > 12 ? hours - 12 : hours;
