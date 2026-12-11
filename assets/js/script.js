@@ -5,7 +5,9 @@ const schedulerEl = $('#scheduler');
 
 function updateDateDisplay() {
   const currentYearEl = $('#current-year');
-  currentYearEl.text(new Date().getFullYear());
+  const fullYear = dayjs().format('YYYY')  ;
+  console.log(fullYear);
+  currentYearEl.text(`© ${fullYear} WORK DAY SCHEDULER. All rights reserved.`);
    
 const today = dayjs().format("[Today is] dddd, MMM D, hh: mm ss");
 timeDisplayEl.text(today);
