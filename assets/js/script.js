@@ -2,8 +2,11 @@
 // in the html.
 const timeDisplayEl = $('#time-display');
 const schedulerEl = $('#scheduler');
-  
+
 function updateDateDisplay() {
+  const currentYearEl = $('#current-year');
+  currentYearEl.text(new Date().getFullYear());
+   
 const today = dayjs().format("[Today is] dddd, MMM D, hh: mm ss");
 timeDisplayEl.text(today);
 
