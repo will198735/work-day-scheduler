@@ -102,6 +102,10 @@ textarea {
   pointer-events: auto;
 }
 .app-footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  /* z-index: 1000; */
     background-color: #17212b;
     color: #b0b8c1;
     text-align: center;
